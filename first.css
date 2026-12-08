@@ -1,0 +1,173 @@
+General Styling
+
+{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #14213d;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+
+}
+
+navigation
+
+nav
+{
+    background-color: #0077b6;
+    padding: 10px 0;
+    text-align: center;
+}
+
+nav a {
+    background-color: white;
+    margin: 22px auto;
+    padding: 30px 20px;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 12px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.09);    
+}
+
+section h2 {
+    color: #0077b6;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #0077b6;
+    padding-bottom: 8px;
+}
+
+profile Image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #0077b6;
+}
+
+Lists
+
+u1, o1 {
+    padding-Left: 25px;
+}
+
+li {
+
+    margin-bottom: 8px;
+}
+
+Prjoects Card
+
+.project-card {
+    background-color: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border-Left: 5px solid #0077b6;
+}
+
+Buttons
+
+button {
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #023e8a;
+}
+
+Forms
+
+form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+input, textarea select
+{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 16px;
+
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #0077b6;
+}
+
+password show / hide toggle
+
+.password-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+password-box input {
+    flex: 1;
+}
+
+password-box button {
+    white-space: nowrap;
+
+}
+
+footer {
+    background-color: #14213d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+Responsive Design
+@media (max-width: 600px){
+    header h1
+     {
+        font-size: 28px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    section {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .password-box {
+        flex-wrap: wrap;
+    }
+ 

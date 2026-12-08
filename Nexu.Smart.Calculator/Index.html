@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Smart Calculator</title>
+
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand"> Nexus <span>Smart Calculator</span></div>
+        <div class="tagline">your All in One Smart Calculator</div>
+   </header>
+
+ <div class="layout"> 
+   <aside class="sidebar">
+        <h3>Calculator</h3>
+        <button class="nav active" data-page ="basic">Basic Calculator</button>
+        <button class="nav" data-page ="scientific">Scientific Calculator</button>
+        <button class="nav" data-page ="gst">GST Calculator</button>
+        <button class="nav" data-page ="emi">EMI Calculator</button>
+        <button class="nav" data-page ="bmi">BMI Calculator</button>
+        <button class="nav" data-page ="age">Age Calculator</button>
+        <button class="nav" data-page ="percentage">Percentage Converter</button>
+        <button class="nav" data-page ="currency">Currency Converter</button>
+        <button class="nav" data-page ="distance">Distance Converter</button>
+        <button class="nav" data-page="date">📅 Date Calculator</button>
+        <button class="nav" data-page="time">⏱️ Time Calculator</button>
+        <button class="nav" data-page="temperature">🌡️ Temperature Converter</button>
+        <button class="nav" data-page="unit">📏 Unit Converter</button>
+        <button class="nav" data-page="speed">🚀 Speed Converter</button>
+  </aside>
+
+  <Main class="main">
+    <!--basic-->
+    <saction class="page active" id="basic">
+        <h2>Basic Calculator</h2>
+        <div class="calculator">
+           <input id="basicDisplay" class="display" value="0" readonly>
+            <div class="keypad">
+                    <button class="danger" data-action="clear">AC</button>
+                    <button data-action="delete">DEL</button>
+                    <button data-value="%">%</button>
+                    <button class="operator" data-value="/">÷</button>
+
+                    <button data-value="7">7</button>
+                    <button data-value="8">8</button>
+                    <button data-value="9">9</button>
+                    <button class="operator" data-value="*">×</button>
+
+                    <button data-value="4">4</button>
+                    <button data-value="5">5</button>
+                    <button data-value="6">6</button>
+                    <button class="operator" data-value="-">−</button>
+
+                    <button data-value="1">1</button>
+                    <button data-value="2">2</button>
+                    <button data-value="3">3</button>
+                    <button class="operator" data-value="+">+</button>
+
+                    <button data-value="0">0</button>
+                    <button data-value=".">.</button>
+                    <button class="equal" data-action="calculate">=</button>
+            </div>
+        </div>
+     </section>
+
+      <!-- SCIENTIFIC -->
+    <section class="page" id="scientific">
+        <h2>Scientific Calculator</h2>
+        <div class="tool card">
+            <label>Expression:</label>
+             <input id="sciDisplay" placeholder="उदाहरण: sin(30) + sqrt(25)">
+            <p class="hint">Trigonometry में Degree का उपयोग होगा।</p>
+                <div class="science-buttons">
+                    <button data-sci="sin(">sin</button>
+                    <button data-sci="cos(">cos</button>
+                    <button data-sci="tan(">tan</button>
+                    <button data-sci="log(">log</button>
+                    <button data-sci="sqrt(">√</button>
+                    <button data-sci="abs(">abs</button>
+                    <button data-sci="pi">π</button>
+                    <button data-sci="^2">x²</button>
+                    <button data-sci="^">xʸ</button>
+                    <button data-sci="(">(</button>
+                    <button data-sci=")">)</button>
+            </div>
+            <button class="primary" id="sciCalculate">Calculate</button>
+                <h2 id="sciResult" class="result">Result: —</h2>
+        </div>
+    </section>
+
+
+        <!-- GST -->
+        <section class="page" id="gst">
+            <h1>GST Calculator</h1>
+            <div class="tool-card">
+                <label>Amount (₹)</label>
+                <input type="number" id="gstAmount" placeholder="Amount डालें">
+                <label>GST Rate</label>
+                <select id="gstRate">
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18" selected>18%</option>
+                    <option value="28">28%</option>
+                </select>
+                <label>Calculation Type</label>
+                <select id="gstType">
+                    <option value="exclusive">GST जोड़ें</option>
+                    <option value="inclusive">GST हटाएं (Inclusive)</option>
+                </select>
+                <button class="primary" id="gstCalculate">Calculate GST</button>
+                <div id="gstResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+        <!-- EMI -->
+        <section class="page" id="emi">
+            <h1>EMI Calculator</h1>
+            <div class="tool-card">
+                <label>Loan Amount (₹)</label>
+                <input type="number" id="loanAmount" placeholder="जैसे 500000">
+                <label>Annual Interest Rate (%)</label>
+                <input type="number" id="interest" placeholder="जैसे 10">
+                <label>Loan Duration (Years)</label>
+                <input type="number" id="years" placeholder="जैसे 5">
+                <button class="primary" id="emiCalculate">Calculate EMI</button>
+                <div id="emiResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+        <!-- AGE -->
+        <section class="page" id="age">
+            <h1>Age Calculator</h1>
+            <div class="tool-card">
+                <label>Date of Birth</label>
+                <input type="date" id="birthDate">
+                <button class="primary" id="ageCalculate">Calculate Age</button>
+                <div id="ageResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+        <!-- PERCENTAGE -->
+        <section class="page" id="percentage">
+            <h1>Percentage Calculator</h1>
+            <div class="tool-card">
+                <label>Obtained Marks / Value</label>
+                <input type="number" id="obtained" placeholder="जैसे 450">
+                <label>Total Marks / Value</label>
+                <input type="number" id="total" placeholder="जैसे 500">
+                <button class="primary" id="percentageCalculate">Calculate Percentage</button>
+                <div id="percentageResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+        <!-- DISCOUNT -->
+        <section class="page" id="discount">
+            <h1>Discount Calculator</h1>
+            <div class="tool-card">
+                <label>Original Price (₹)</label>
+                <input type="number" id="originalPrice" placeholder="1000">
+                <label>Discount (%)</label>
+                <input type="number" id="discountRate" placeholder="20">
+                <button class="primary" id="discountCalculate">Calculate Discount</button>
+                <div id="discountResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+        <!-- BMI -->
+        <section class="page" id="bmi">
+            <h1>BMI Calculator</h1>
+            <div class="tool-card">
+                <label>Weight (KG)</label>
+                <input type="number" id="weight" placeholder="जैसे 65">
+                <label>Height (CM)</label>
+                <input type="number" id="height" placeholder="जैसे 170">
+                <button class="primary" id="bmiCalculate">Calculate BMI</button>
+                <div id="bmiResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+        <!-- DATE -->
+        <section class="page" id="date">
+            <h1>Date Calculator</h1>
+            <div class="tool-card">
+                <label>Start Date</label>
+                <input type="date" id="startDate">
+                <label>End Date</label>
+                <input type="date" id="endDate">
+                <button class="primary" id="dateCalculate">Calculate Days</button>
+                <div id="dateResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+        <!-- UNIT -->
+        <section class="page" id="unit">
+            <h1>Unit Converter</h1>
+            <div class="tool-card">
+                <label>Category</label>
+                <select id="unitCategory">
+                    <option value="length">Length</option>
+                    <option value="weight">Weight</option>
+                    <option value="temperature">Temperature</option>
+                </select>
+
+                <label>Value</label>
+                <input type="number" id="unitValue" placeholder="Value डालें">
+
+                <label>From</label>
+                <select id="unitFrom"></select>
+
+                <label>To</label>
+                <select id="unitTo"></select>
+
+                <button class="primary" id="unitCalculate">Convert</button>
+                <div id="unitResult" class="result">Result: —</div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    © 2026 NEXUS Smart Calculator | Made with HTML, CSS & JavaScript
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+

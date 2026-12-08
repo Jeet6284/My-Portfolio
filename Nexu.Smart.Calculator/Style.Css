@@ -1,0 +1,349 @@
+
+:root {
+    --bg: #101124;
+    --surface: #1c1d38;
+    --surface2: #252747;
+    --text: #ffffff;
+    --muted: #b7bad4;
+    --border: #393b60;
+    --primary: #8b5cf6;
+    --secondary: #06b6d4;
+    --pink: #ec4899;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #432080 0, transparent 35%),
+        radial-gradient(circle at 90% 80%, #073c68 0, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.topbar {
+    background: rgba(28, 29, 56, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.brand span {
+    color: white;
+}
+
+.tagline {
+    color: var(--muted);
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 130px);
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 25px 15px;
+    background: rgba(28, 29, 56, 0.8);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar h3 {
+    color: #a78bfa;
+    letter-spacing: 2px;
+    margin: 0 10px 20px;
+    font-size: 12px;
+}
+
+.nav {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 9px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav:hover {
+    background: linear-gradient(100deg, #6d28d9, #2563eb);
+    color: white;
+    transform: translateX(5px);
+}
+
+.nav.active {
+    background: linear-gradient(100deg, #7c3aed, #2563eb);
+    color: white;
+    box-shadow: 0 5px 20px #6d28d966;
+}
+
+.main {
+    flex: 1;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.page {
+    display: none;
+    max-width: 750px;
+    animation: appear 0.35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator,
+.tool-card {
+    background: rgba(30, 31, 62, 0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid #55518a;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px #0005;
+}
+
+.calculator {
+    max-width: 390px;
+}
+
+.display {
+    width: 100%;
+    height: 85px;
+    background: #101124;
+    border: 1px solid #6655aa;
+    border-radius: 14px;
+    color: #67e8f9;
+    font-size: 32px;
+    text-align: right;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+}
+
+.keypad button {
+    height: 62px;
+    background: linear-gradient(145deg, #34365c, #252747);
+    color: white;
+    border: 1px solid #484a77;
+    border-radius: 15px;
+    font-size: 21px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.keypad button:hover {
+    background: linear-gradient(135deg, #9333ea, #2563eb);
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px #7c3aed66;
+}
+
+.keypad .operator {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+}
+
+.keypad .equal {
+    background: linear-gradient(135deg, #059669, #06b6d4);
+    grid-column: span 2;
+}
+
+.keypad .danger {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+}
+
+label {
+    display: block;
+    margin: 18px 0 9px;
+    color: #d8d4f5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    background: #11132a;
+    color: white;
+    border: 1px solid #56517f;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 12px #22d3ee44;
+}
+
+select option {
+    background: #1c1d38;
+}
+
+.primary {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(100deg, #9333ea, #2563eb, #0891b2);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #7c3aed77;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 18px;
+    background: linear-gradient(120deg, #172b48, #30204d);
+    border: 1px solid #5963a1;
+    border-left: 5px solid #22d3ee;
+    border-radius: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.science-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.science-buttons button {
+    padding: 13px;
+    background: linear-gradient(135deg, #49347b, #253b70);
+    color: #67e8f9;
+    border: 1px solid #5e5b9a;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.science-buttons button:hover {
+    background: linear-gradient(135deg, #9333ea, #2563eb);
+    color: white;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+footer {
+    background: #191a34;
+    color: #a5a8c7;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+}
+
+button:focus-visible {
+    outline: 3px solid #67e8f9;
+    outline-offset: 3px;
+}
+
+@media(max-width: 750px) {
+    .topbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar h3 {
+        grid-column: 1 / -1;
+    }
+
+    .nav {
+        margin: 0;
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+
+    .main {
+        padding: 22px 14px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .calculator,
+    .tool-card {
+        padding: 16px;
+    }
+}
+

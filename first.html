@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vishwajeet Kumar | Portfolio</title>
+
+    <style>
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 190px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            display: block;
+            margin: 0 auto 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ===== General Styling ===== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.7;
+            transition: 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===== Header ===== */
+
+        header {
+            background: linear-gradient(135deg, #14213d, #0077b6);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        .header-buttons {
+            margin-top: 20px;
+        }
+
+        /* ===== Navigation ===== */
+
+        nav {
+            background: #023e8a;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            margin: 8px 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        /* ===== Buttons ===== */
+
+        button,
+        .btn {
+            background: #0077b6;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover,
+        .btn:hover {
+            background: #023e8a;
+        }
+
+        /* ===== Main Sections ===== */
+
+        section {
+            background: white;
+            width: 90%;
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        section h2 {
+            color: #0077b6;
+            border-bottom: 2px solid #0077b6;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* ===== Lists ===== */
+
+        ul,
+        ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        /* ===== Project Cards ===== */
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #eaf4fb;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #0077b6;
+        }
+
+        .project-card h3 {
+            color: #023e8a;
+            margin-bottom: 10px;
+        }
+
+        /* ===== Skills ===== */
+
+        .skill {
+            margin-bottom: 15px;
+        }
+
+        .skill-bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: #0077b6;
+            border-radius: 20px;
+        }
+
+        /* ===== Forms ===== */
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+            color: #1e293b;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid #0077b6;
+        }
+
+        /* ===== Password Box ===== */
+
+        .password-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .password-box input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .password-box button {
+            white-space: nowrap;
+        }
+
+        #passwordStrength {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .weak {
+            color: #dc2626;
+        }
+
+        .medium {
+            color: #d97706;
+        }
+
+        .strong {
+            color: #16a34a;
+        }
+
+        /* ===== Contact Details ===== */
+
+        .contact-info p {
+            margin: 10px 0;
+        }
+
+        /* ===== Footer ===== */
+
+        footer {
+            background: #14213d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 35px;
+        }
+
+        /* ===== Back To Top ===== */
+
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none;
+            border-radius: 50%;
+            padding: 12px 16px;
+        }
+
+        /* ===== Dark Mode ===== */
+
+        body.dark-mode {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode section {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode section h2 {
+            color: #38bdf8;
+        }
+
+        body.dark-mode .project-card {
+            background: #334155;
+        }
+
+        body.dark-mode .project-card h3 {
+            color: #7dd3fc;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #334155;
+            color: white;
+            border-color: #64748b;
+        }
+
+        body.dark-mode .skill-bar {
+            background: #475569;
+        }
+
+        /* ===== Responsive Design ===== */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 14px;
+            }
+
+            section {
+                width: 94%;
+                padding: 20px;
+            }
+
+            .password-box {
+                flex-wrap: wrap;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== Home Section ===== -->
+
+    <header id="home">
+
+        <img src="https://imgtree.co/preview/yxam2WOZ.webp" alt="Vishwajeet Kumar" class="profile-img">
+
+        <h1>Vishwajeet Kumar</h1>
+
+        <h2 style="color: white; border: none;">
+            Welcome to My Portfolio
+        </h2>
+
+        <p>
+            B.Com Graduate | Web Development Learner | Programmer
+        </p>
+
+        <div class="header-buttons">
+            <a href="#contact" class="btn">Contact Me</a>
+            <button id="themeButton" type="button">Dark Mode</button>
+        </div>
+
+    </header>
+
+    <!-- ===== Navigation ===== -->
+
+    <nav>
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#learning">Learning</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+    <!-- ===== About Me ===== -->
+
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            My Name Is Vishwajeet Kumar.
+
+            I have completed my B.Com degree from IGNOU.
+
+            I am interested in Web Development and Programming.
+
+            My goal is to continuously improve my skills
+            and contribute to the technology community.
+        </p>
+
+    </section>
+
+    <!-- ===== Learning Topics ===== -->
+
+    <section id="learning">
+
+        <h2>My Learning Topics</h2>
+
+        <ol>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Python</li>
+            
+        </ol>
+
+    </section>
+
+    <!-- ===== Projects ===== -->
+
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>A personal website created using HTML, CSS and JavaScript.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>Landing Page</h3>
+                <p>A responsive landing page design project.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>Student Database</h3>
+                <p>A beginner project for managing student information.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== Hobbies ===== -->
+
+    <section id="hobbies">
+
+        <h2>My Hobbies</h2>
+
+        <ul>
+            <li>Reading Books</li>
+            <li>Playing Cricket</li>
+            <li>Watching Movies</li>
+            <li>Learning New Technologies</li>
+        </ul>
+
+    </section>
+
+    <!-- ===== Skills ===== -->
+
+    <section id="skills">
+
+        <h2>My Skills</h2>
+
+        <div class="skill">
+            <p>HTML</p>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 75%;"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>CSS</p>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 60%;"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>JavaScript</p>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 35%;"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Python</p>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 40%;"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== Education ===== -->
+
+    <section id="education">
+
+        <h2>My Education</h2>
+
+        <p>
+            I have completed my B.Com degree from IGNOU.
+        </p>
+
+    </section>
+
+    <!-- ===== Contact Details ===== -->
+
+    <section id="contact">
+
+        <h2>Contact Me</h2>
+
+        <div class="contact-info">
+
+            <p>Email: infollballs@gmail.com</p>
+
+            <p>Phone: 6205331294</p>
+
+        </div>
+
+        <h3>Send Me a Message</h3>
+
+        <form id="contactForm">
+
+            <label for="contactName">Your Name:</label>
+            <input type="text" id="contactName" required>
+
+            <label for="contactEmail">Your Email:</label>
+            <input type="email" id="contactEmail" required>
+
+            <label for="contactMessage">Your Message:</label>
+            <textarea id="contactMessage" rows="4" required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </section>
+
+    <!-- ===== Registration Form ===== -->
+
+    <section id="registration">
+
+        <h2>Registration Form</h2>
+
+        <form id="registrationForm">
+
+            <label for="name">Name:</label>
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="Enter your name"
+                   required>
+
+            <label for="age">Age:</label>
+            <input type="number"
+                   id="age"
+                   name="age"
+                   min="18"
+                   max="100"
+                   required>
+
+            <label for="username">Username:</label>
+            <input type="text"
+                   id="username"
+                   name="username"
+                   minlength="3"
+                   maxlength="13"
+                   placeholder="Enter username"
+                   required>
+
+            <label for="resume">Upload Resume:</label>
+            <input type="file"
+                   id="resume"
+                   name="resume"
+                   accept=".pdf,.doc,.docx">
+
+            <label for="message">About Yourself:</label>
+            <textarea id="message"
+                      name="message"
+                      rows="4"
+                      placeholder="Write about yourself"></textarea>
+
+            <label for="email">Email:</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="password">Password:</label>
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       minlength="8"
+                       placeholder="Enter password"
+                       required>
+
+                <button type="button" id="togglePassword">
+                    Show
+                </button>
+
+            </div>
+
+            <p id="passwordStrength"></p>
+
+            <label for="confirmPassword">Confirm Password:</label>
+
+            <input type="password"
+                   id="confirmPassword"
+                   name="confirmPassword"
+                   placeholder="Confirm password"
+                   required>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date"
+                   id="dob"
+                   name="dob">
+
+            <label for="course">Course:</label>
+
+            <select id="course" name="course">
+
+                <option value="">Select Course</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+
+            </select>
+
+            <button type="submit">Register</button>
+
+            <button type="reset" style="background: #dc2626;">
+                Clear Form
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- ===== Footer ===== -->
+
+    <footer>
+
+        <p>
+            Copyright &copy; <span id="year"></span>
+            Vishwajeet Kumar. All Rights Reserved.
+        </p>
+
+        <p>Created with HTML, CSS and JavaScript.</p>
+
+    </footer>
+
+    <button id="backToTop" type="button">↑</button>
+
+
+    <!-- ===== JavaScript ===== -->
+
+    <script>
+
+        // ===== Show / Hide Password =====
+
+        const passwordInput = document.getElementById("password");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                togglePassword.textContent = "Hide";
+
+            } else {
+
+                passwordInput.type = "password";
+                togglePassword.textContent = "Show";
+
+            }
+
+        });
+
+
+        // ===== Password Strength Checker =====
+
+        const passwordStrength = document.getElementById("passwordStrength");
+
+        passwordInput.addEventListener("input", function () {
+
+            const password = passwordInput.value;
+
+            let strength = 0;
+
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+            passwordStrength.className = "";
+
+            if (password.length === 0) {
+
+                passwordStrength.textContent = "";
+
+            } else if (strength <= 2) {
+
+                passwordStrength.textContent = "Weak Password";
+                passwordStrength.classList.add("weak");
+
+            } else if (strength <= 4) {
+
+                passwordStrength.textContent = "Medium Password";
+                passwordStrength.classList.add("medium");
+
+            } else {
+
+                passwordStrength.textContent = "Strong Password";
+                passwordStrength.classList.add("strong");
+
+            }
+
+        });
+
+
+        // ===== Confirm Password Validation =====
+
+        const confirmPassword = document.getElementById("confirmPassword");
+
+        function checkPasswordMatch() {
+
+            if (confirmPassword.value !== passwordInput.value) {
+
+                confirmPassword.setCustomValidity("Passwords do not match!");
+
+            } else {
+
+                confirmPassword.setCustomValidity("");
+
+            }
+
+        }
+
+        passwordInput.addEventListener("input", checkPasswordMatch);
+
+        confirmPassword.addEventListener("input", checkPasswordMatch);
+
+
+        // ===== Registration Form =====
+
+        const registrationForm = document.getElementById("registrationForm");
+
+        registrationForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            checkPasswordMatch();
+
+            if (!registrationForm.reportValidity()) {
+                return;
+            }
+
+            alert("Registration Form Submitted Successfully!");
+
+            registrationForm.reset();
+
+            passwordStrength.textContent = "";
+
+        });
+
+
+        // ===== Contact Form =====
+
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            alert("Thank you! Your message form has been submitted.");
+
+            contactForm.reset();
+
+        });
+
+
+        // ===== Dark / Light Mode =====
+
+        const themeButton = document.getElementById("themeButton");
+
+        themeButton.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+
+                themeButton.textContent = "Light Mode";
+
+            } else {
+
+                themeButton.textContent = "Dark Mode";
+
+            }
+
+        });
+
+
+        // ===== Automatic Current Year =====
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // ===== Back To Top Button =====
+
+        const backToTop = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 300) {
+
+                backToTop.style.display = "block";
+
+            } else {
+
+                backToTop.style.display = "none";
+
+            }
+
+        });
+
+        backToTop.addEventListener("click", function () {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
+
+
+
